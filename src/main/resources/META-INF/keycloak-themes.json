@@ -1,0 +1,17 @@
+{
+  "themes": [
+    {
+      "name": "smileinspector-login",
+      "types": [
+        "login",
+        "email"
+      ]
+    },
+    {
+      "name": "meshinspector-login",
+      "types": [
+        "login"
+      ]
+    }
+  ]
+}

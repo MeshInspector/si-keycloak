@@ -1,0 +1,302 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
+
+:root {
+    --si-brand: #1c9c01;
+    --si-brand-hover: #178001;
+    --si-brand-active: #126601;
+    --si-brand-glow: rgba(28, 156, 1, 0.18);
+    --si-brand-line: rgba(28, 156, 1, 0.35);
+    --si-brand-tint: rgba(28, 156, 1, 0.08);
+    --si-page-bg: #eef0f5;
+    --si-panel-bg: #ffffff;
+    --si-panel-radius: 12px;
+    --si-control-radius: 8px;
+    --si-ink: #181a1d;
+    --si-muted: #6a6e73;
+    --si-danger: var(--pf-v5-global--danger-color--100, #c9190b);
+    --si-danger-glow: rgba(201, 25, 11, 0.16);
+    --si-social-bg: #efefef;
+    --si-social-bg-hover: #f8f8f8;
+    --si-font: "Open Sans", sans-serif;
+
+    --pf-v5-global--FontFamily--text: var(--si-font);
+    --pf-v5-global--FontFamily--text--vf: var(--si-font);
+    --pf-v5-global--FontFamily--heading: var(--si-font);
+    --pf-v5-global--FontFamily--heading--vf: var(--si-font);
+
+    --keycloak-logo-url: url("../img/logo.svg");
+    --keycloak-logo-width: 216px;
+    --keycloak-logo-height: 48px;
+    --keycloak-bg-logo-url: none;
+    --keycloak-card-top-color: transparent;
+}
+
+.login-pf body,
+body#keycloak-bg {
+    background: var(--si-page-bg);
+    font-family: var(--si-font);
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font-family: inherit;
+}
+
+#kc-header-wrapper {
+    color: var(--si-ink) !important;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pf-v5-c-login__container {
+    max-width: 34rem;
+    grid-template-columns: 100%;
+    padding-inline: 0;
+    margin-block: var(--pf-v5-global--spacer--xl);
+    background-color: var(--si-panel-bg);
+    border-radius: var(--si-panel-radius);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(24, 26, 29, 0.08);
+}
+
+.pf-v5-c-login__header {
+    margin-block: 0;
+    padding-block-start: var(--pf-v5-global--spacer--2xl);
+}
+
+.pf-v5-c-login__header .pf-v5-c-brand {
+    margin-block-end: 0;
+}
+
+.pf-v5-c-login__main-header {
+    --pf-v5-c-login__main-header--PaddingTop: var(--pf-v5-global--spacer--lg);
+}
+
+.pf-v5-c-login__main {
+    background-color: transparent;
+    box-shadow: none;
+    margin-block-end: 0;
+}
+
+.si-register-subtitle {
+    margin-block: calc(-1 * var(--pf-v5-global--spacer--sm)) var(--pf-v5-global--spacer--xl);
+    color: #4f5359;
+}
+
+.si-consent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pf-v5-global--spacer--sm);
+}
+
+.si-consent .pf-v5-c-check__label {
+    font-size: var(--pf-v5-global--FontSize--sm);
+    line-height: 1.5;
+}
+
+#kc-social-providers .pf-v5-c-button.pf-m-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.pf-v5-c-login__main-header {
+    border-top: 0;
+}
+
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor: var(--si-brand);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--si-brand-hover);
+    --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--si-brand-hover);
+    --pf-v5-c-button--m-primary--active--BackgroundColor: var(--si-brand-active);
+    border-radius: var(--si-control-radius);
+}
+
+.pf-v5-c-button.pf-m-link {
+    --pf-v5-c-button--m-link--Color: var(--si-brand);
+    --pf-v5-c-button--m-link--hover--Color: var(--si-brand-hover);
+    --pf-v5-c-button--m-link--focus--Color: var(--si-brand-hover);
+}
+
+.pf-v5-c-button.pf-m-secondary {
+    --pf-v5-c-button--m-secondary--Color: var(--si-brand);
+    --pf-v5-c-button--m-secondary--BackgroundColor: transparent;
+    --pf-v5-c-button--m-secondary--hover--Color: var(--si-brand-hover);
+    --pf-v5-c-button--m-secondary--hover--BackgroundColor: var(--si-brand-tint);
+    --pf-v5-c-button--m-secondary--focus--Color: var(--si-brand-hover);
+    --pf-v5-c-button--m-secondary--focus--BackgroundColor: var(--si-brand-tint);
+    --pf-v5-c-button--m-secondary--active--Color: var(--si-brand-active);
+    --pf-v5-c-button--m-secondary--active--BackgroundColor: var(--si-brand-tint);
+    border-radius: var(--si-control-radius);
+}
+
+.pf-v5-c-button.pf-m-secondary::after {
+    display: none;
+}
+
+#kc-social-providers .pf-v5-c-button.pf-m-secondary {
+    background-color: var(--si-social-bg);
+    color: var(--si-ink);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+#kc-social-providers .pf-v5-c-button.pf-m-secondary:hover,
+#kc-social-providers .pf-v5-c-button.pf-m-secondary:focus-visible {
+    background-color: var(--si-social-bg-hover);
+    color: var(--si-ink);
+    text-decoration: none;
+}
+
+#kc-social-providers .pf-v5-c-button.pf-m-secondary:active {
+    background-color: var(--si-social-bg);
+    color: var(--si-ink);
+}
+
+:is(.pf-v5-c-login__main, .pf-v5-c-login__main-footer-band, #kc-registration, #kc-form-options, #kc-info) a:not(.pf-v5-c-button) {
+    color: var(--si-brand);
+    text-decoration: none;
+}
+
+:is(.pf-v5-c-login__main, .pf-v5-c-login__main-footer-band, #kc-registration, #kc-form-options, #kc-info) a:not(.pf-v5-c-button):hover {
+    color: var(--si-brand-hover);
+    text-decoration: underline;
+}
+
+.pf-v5-c-form-control {
+    border-radius: var(--si-control-radius);
+    --pf-v5-c-form-control--before--BorderBottomWidth: var(--pf-v5-global--BorderWidth--sm, 1px);
+    --pf-v5-c-form-control--before--BorderBottomColor: var(--pf-v5-global--BorderColor--300, #d2d2d2);
+    --pf-v5-c-form-control--after--BorderBottomWidth: 0;
+    --pf-v5-c-form-control--focus--after--BorderBottomWidth: 0;
+    --pf-v5-c-form-control--hover--after--BorderBottomWidth: 0;
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+    border-radius: inherit;
+}
+
+.pf-v5-c-form-control:hover:not(:focus-within) {
+    --pf-v5-c-form-control--before--BorderTopColor: var(--si-brand-line);
+    --pf-v5-c-form-control--before--BorderRightColor: var(--si-brand-line);
+    --pf-v5-c-form-control--before--BorderBottomColor: var(--si-brand-line);
+    --pf-v5-c-form-control--before--BorderLeftColor: var(--si-brand-line);
+}
+
+.pf-v5-c-form-control:focus-within {
+    --pf-v5-c-form-control--before--BorderTopColor: var(--si-brand);
+    --pf-v5-c-form-control--before--BorderRightColor: var(--si-brand);
+    --pf-v5-c-form-control--before--BorderBottomColor: var(--si-brand);
+    --pf-v5-c-form-control--before--BorderLeftColor: var(--si-brand);
+    box-shadow: 0 0 0 3px var(--si-brand-glow);
+}
+
+.pf-v5-c-form-control.pf-m-error,
+.pf-v5-c-form-control.pf-m-error:hover,
+.pf-v5-c-form-control.pf-m-error:focus-within {
+    --pf-v5-c-form-control--m-error--after--BorderBottomWidth: 0;
+    --pf-v5-c-form-control--before--BorderTopColor: var(--si-danger);
+    --pf-v5-c-form-control--before--BorderRightColor: var(--si-danger);
+    --pf-v5-c-form-control--before--BorderBottomColor: var(--si-danger);
+    --pf-v5-c-form-control--before--BorderLeftColor: var(--si-danger);
+}
+
+.pf-v5-c-form-control.pf-m-error:focus-within {
+    box-shadow: 0 0 0 3px var(--si-danger-glow);
+}
+
+.pf-v5-c-form-control > :is(input, select, textarea):focus,
+.pf-v5-c-form-control > :is(input, select, textarea):focus-visible {
+    outline: none;
+}
+
+.pf-v5-c-button.pf-m-control {
+    --pf-v5-c-button--m-control--BorderRadius: var(--si-control-radius);
+    --pf-v5-c-button--m-control--BackgroundColor: transparent;
+    --pf-v5-c-button--m-control--hover--BackgroundColor: var(--si-brand-tint);
+    --pf-v5-c-button--m-control--focus--BackgroundColor: var(--si-brand-tint);
+    --pf-v5-c-button--m-control--active--BackgroundColor: var(--si-brand-tint);
+    --pf-v5-c-button--m-control--Color: var(--si-muted);
+    --pf-v5-c-button--m-control--hover--Color: var(--si-brand);
+    --pf-v5-c-button--m-control--focus--Color: var(--si-brand);
+    border-radius: var(--si-control-radius);
+    transition: box-shadow 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.pf-v5-c-button.pf-m-control::after {
+    display: none;
+}
+
+.pf-v5-c-button.pf-m-control:hover,
+.pf-v5-c-button.pf-m-control:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--si-brand-line);
+    outline: none;
+}
+
+.pf-v5-c-check__input {
+    accent-color: var(--si-brand);
+}
+
+.pf-v5-c-form-control[readonly] {
+    background-color: var(--si-social-bg);
+    color: var(--si-muted);
+    cursor: not-allowed;
+}
+
+.pf-v5-c-form-control[readonly]:hover:not(:focus-within),
+.pf-v5-c-form-control[readonly]:focus-within {
+    --pf-v5-c-form-control--before--BorderTopColor: var(--pf-v5-global--BorderColor--300, #d2d2d2);
+    --pf-v5-c-form-control--before--BorderRightColor: var(--pf-v5-global--BorderColor--300, #d2d2d2);
+    --pf-v5-c-form-control--before--BorderBottomColor: var(--pf-v5-global--BorderColor--300, #d2d2d2);
+    --pf-v5-c-form-control--before--BorderLeftColor: var(--pf-v5-global--BorderColor--300, #d2d2d2);
+    box-shadow: none;
+}
+
+
+.si-invitation-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--si-invitation-banner-border, #c7d7f5);
+  background: var(--si-invitation-banner-bg, #f0f5ff);
+  color: var(--si-invitation-banner-fg, #1b3a6b);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.si-desktop-launch p {
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.si-desktop-launch .pf-v5-c-button.pf-m-primary.pf-m-block {
+    margin: 8px 0 20px;
+    padding-block: 10px;
+}
+
+.si-desktop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--pf-v5-global--BorderColor--100, #e6e8ec);
+}
+
+.si-desktop-actions .pf-v5-c-button.pf-m-secondary {
+    box-shadow: inset 0 0 0 1px var(--si-brand-line);
+}
+
+.si-desktop-actions .si-desktop-logout {
+    margin-left: auto;
+    color: var(--si-muted);
+}
+
+.si-desktop-actions .si-desktop-logout:hover {
+    color: var(--si-danger);
+}

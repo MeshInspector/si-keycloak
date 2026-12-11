@@ -1,0 +1,284 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/users/lookup-by-email",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "email": "migrating@example.com"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "uid": "00000000-0000-0000-0000-0000000000d1",
+        "email": "migrating@example.com",
+        "firstName": "Mig",
+        "lastName": "Rating",
+        "disabled": false
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/users/lookup-by-email",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "email": "rejected@example.com"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "uid": "00000000-0000-0000-0000-0000000000d2",
+        "email": "rejected@example.com",
+        "firstName": "Re",
+        "lastName": "Jected",
+        "disabled": false
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/users/lookup-by-email",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "email": "suspended@example.com"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "uid": "00000000-0000-0000-0000-0000000000d3",
+        "email": "suspended@example.com",
+        "firstName": "Sus",
+        "lastName": "Pended",
+        "disabled": true
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/users/lookup-by-email"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "message": "no such user"
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "login": "migrating@example.com",
+          "password": "correct-horse"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "accessToken": "mock-access-token",
+        "refreshToken": "mock-refresh-token",
+        "expiresIn": 3600
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "login": "rejected@example.com",
+          "password": "second-try"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "accessToken": "mock-access-token",
+        "refreshToken": "mock-refresh-token",
+        "expiresIn": 3600
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/auth/login"
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "message": "Unauthorized"
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/invitations/validate"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "valid": true,
+        "invitationUid": "00000000-0000-0000-0000-000000000001",
+        "email": "invitee@example.com",
+        "accountUid": "00000000-0000-0000-0000-0000000000a1",
+        "accountName": "Example Clinic",
+        "roleUids": [
+          "00000000-0000-0000-0000-0000000000b1"
+        ],
+        "expiresAt": "2030-01-01T00:00:00Z",
+        "redirectTo": null
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/users/exists-by-email"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "exists": false
+      }
+    },
+    "times": {
+      "remainingTimes": 1,
+      "unlimited": false
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/users/exists-by-email"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "exists": true
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/users/actions/register"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "uid": "00000000-0000-0000-0000-0000000000c1",
+        "accountUid": "00000000-0000-0000-0000-0000000000a1",
+        "accountName": "Example Clinic",
+        "email": "new@example.com",
+        "username": "new@example.com",
+        "firstName": "",
+        "lastName": ""
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/v1/keycloak/identity/resolve"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "userUid": "00000000-0000-0000-0000-0000000000c1",
+        "accountUid": "00000000-0000-0000-0000-0000000000a1",
+        "accountName": "Example Clinic",
+        "permissions": [
+          "cms_cases_read",
+          "cms_cases_write"
+        ]
+      }
+    }
+  }
+]

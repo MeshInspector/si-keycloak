@@ -1,0 +1,46 @@
+name: si-keycloak-extensions
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+    ports:
+      - "5434:5432"
+
+  mock-ums:
+    image: mockserver/mockserver:5.15.0
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/expectations.json
+      MOCKSERVER_WATCH_INITIALIZATION_JSON: "true"
+    volumes:
+      - ./mock-ums:/config:ro
+    ports:
+      - "1080:1080"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command:
+      - start-dev
+      - --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_LOG_LEVEL: info,io.smileinspector:debug
+      SI_UMS_BASE_URL: http://mock-ums:1080
+      SI_UMS_API_TOKEN: local-test-token
+      SI_AUTH_API_BASE_URL: http://mock-ums:1080
+    volumes:
+      - ../build/libs/smileinspector-keycloak-extensions-1.0.0-SNAPSHOT.jar:/opt/keycloak/providers/smileinspector-keycloak-extensions.jar:ro
+      - ./realm-import.json:/opt/keycloak/data/import/realm-import.json:ro
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+      - mock-ums

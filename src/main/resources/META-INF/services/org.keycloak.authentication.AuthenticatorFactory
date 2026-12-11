@@ -1,0 +1,2 @@
+io.smileinspector.keycloak.authenticator.BackendIdpRegistrationAuthenticatorFactory
+io.smileinspector.keycloak.authenticator.AccountIdpRedirectorAuthenticatorFactory

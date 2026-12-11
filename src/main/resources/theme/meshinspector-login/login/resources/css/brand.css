@@ -1,0 +1,12 @@
+:root {
+    --si-brand: #0063d9;
+    --si-brand-hover: #0051b2;
+    --si-brand-active: #00418e;
+    --si-brand-glow: rgba(0, 99, 217, 0.18);
+    --si-brand-line: rgba(0, 99, 217, 0.35);
+    --si-brand-tint: rgba(0, 99, 217, 0.08);
+
+    --keycloak-logo-url: url("../img/logo.svg");
+    --keycloak-logo-width: 64px;
+    --keycloak-logo-height: 64px;
+}

@@ -1,0 +1,64 @@
+{
+  "realm": "main",
+  "enabled": true,
+  "displayName": "SmileInspector",
+  "displayNameHtml": "<div class=\"kc-logo-text\"><span>SmileInspector</span></div>",
+  "loginTheme": "smileinspector-login",
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "eventsEnabled": true,
+  "eventsListeners": [
+    "jboss-logging",
+    "si-event-listener"
+  ],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "clients": [
+    {
+      "clientId": "smileinspector-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "protocolMappers": []
+    }
+  ],
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "failureFactor": 10,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "maxDeltaTimeSeconds": 43200,
+  "quickLoginCheckMilliSeconds": 1000,
+  "minimumQuickLoginWaitSeconds": 60,
+  "components": {
+    "org.keycloak.storage.UserStorageProvider": [
+      {
+        "name": "si-cognito-federation",
+        "providerId": "si-cognito-federation",
+        "subComponents": {},
+        "config": {
+          "enabled": [
+            "true"
+          ],
+          "priority": [
+            "0"
+          ],
+          "cachePolicy": [
+            "DEFAULT"
+          ]
+        }
+      }
+    ]
+  }
+}
